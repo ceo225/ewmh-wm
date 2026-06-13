@@ -1,11 +1,11 @@
 """Editable taskbar implementation."""
 
 import logging
-from typing import List, Dict, Optional, Tuple
+from typing import List, Dict, Optional
 from dataclasses import dataclass
 
 try:
-    from Xlib import X, Xutil, Xatom, Xext
+    from Xlib import X, Xutil, Xatom
 except ImportError:
     X = None
 
@@ -67,7 +67,6 @@ class Taskbar:
             )
             
             self.taskbar_window.set_wm_class('taskbar', 'Taskbar')
-            
             self.taskbar_window.map()
             self.logger.debug("Taskbar window created")
         except Exception as e:
@@ -152,32 +151,6 @@ class Taskbar:
                 button.x, button.y,
                 button.width, button.height
             )
-            
-            border_gc = self.screen.root.create_gc(
-                foreground=self._get_color("#555555")
-            )
-            
-            self.taskbar_window.poly_line(
-                border_gc,
-                X.CoordModeOrigin,
-                [
-                    (button.x, button.y),
-                    (button.x + button.width, button.y),
-                    (button.x + button.width, button.y + button.height),
-                    (button.x, button.y + button.height),
-                    (button.x, button.y)
-                ]
-            )
-            
-            text_gc = self.screen.root.create_gc(
-                foreground=self._get_color(self.config['taskbar']['text_color'])
-            )
-            
-            self.taskbar_window.draw_text_string(
-                text_gc,
-                button.x + 5, button.y + 15,
-                button.label.encode('utf-8')
-            )
         except Exception as e:
             self.logger.debug(f"Error drawing button: {e}")
     
@@ -185,7 +158,6 @@ class Taskbar:
         """Convert hex color to X11 pixel value."""
         try:
             color_hex = color_hex.lstrip('#')
-            
             r = int(color_hex[0:2], 16)
             g = int(color_hex[2:4], 16)
             b = int(color_hex[4:6], 16)

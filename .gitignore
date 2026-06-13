@@ -11,4 +11,3 @@ env/
 venv/
 .config/ewmh-wm/
 .local/share/ewmh-wm/
-.DS_Store
