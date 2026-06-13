@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.eggs/
+*.egg-info/
+dist/
+build/
+.env
+.venv
+env/
+venv/
+.config/ewmh-wm/
+.local/share/ewmh-wm/
+.DS_Store
